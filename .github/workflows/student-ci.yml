@@ -27,4 +27,4 @@ jobs:
       - name: build docker image
         run: |
           cd DevOps-course-main
-          docker build -f lab/MissingDockerfile -t devops-student:${{ github.sha }} lab
+          docker build -f lab/Dockerfile -t devops-student:${{ github.sha }} lab
