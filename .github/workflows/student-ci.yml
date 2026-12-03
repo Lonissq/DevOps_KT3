@@ -19,4 +19,12 @@ jobs:
       - run: |
          cd DevOps-course-main
          python -m unittest discover -s tests -p test_app.py -v
-  # K3-04: add a separate build job, needs: test, checkout and docker build.
+  build:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - name: build docker image
+        run: |
+          cd DevOps-course-main
+          docker build -f lab/Dockerfile -t devops-student:${{ github.sha }} lab
